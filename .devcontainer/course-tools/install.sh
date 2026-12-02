@@ -56,6 +56,11 @@ curl -fsSL -o /tmp/vscode-pdf.vsix \
 echo "$pdf_sha256  /tmp/vscode-pdf.vsix" | sha256sum -c -
 python3 "$here/make-vsix.py" pdf /tmp/vscode-pdf.vsix "/usr/local/share/ppol6818/ppol6818.vscode-pdf-$pdf_version.vsix"
 rm /tmp/vscode-pdf.vsix
+# Co-type, the pair's live shared editing of their papers: built from cotype/
+# in bbdaniels/ppol-6818-instructor (npm run package; 0.2.0 at commit cc97279)
+# and committed here, since that repository is private. It starts only where a
+# pair repository holds a .pad file (cotype/INSTALL.md there).
+install -m 644 "$here"/ppol6818.cotype-*.vsix /usr/local/share/ppol6818/
 # RStudio, kept until the VS Code codespace has passed its end-to-end test:
 # the start script the RStudio templates' devcontainer.json runs.
 install -m 755 "$here/ppol6818-rstudio" /usr/local/bin/ppol6818-rstudio
