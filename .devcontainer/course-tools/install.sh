@@ -57,7 +57,7 @@ echo "$pdf_sha256  /tmp/vscode-pdf.vsix" | sha256sum -c -
 python3 "$here/make-vsix.py" pdf /tmp/vscode-pdf.vsix "/usr/local/share/ppol6818/ppol6818.vscode-pdf-$pdf_version.vsix"
 rm /tmp/vscode-pdf.vsix
 # Co-type, the pair's live shared editing of their papers: built from cotype/
-# in bbdaniels/ppol-6818-instructor (npm run package; 0.2.0 at commit cc97279)
+# in bbdaniels/ppol-6818-instructor (npm run package; 0.2.1 at commit 6e3977a)
 # and committed here, since that repository is private. It starts only where a
 # pair repository holds a .pad file (cotype/INSTALL.md there).
 install -m 644 "$here"/ppol6818.cotype-*.vsix /usr/local/share/ppol6818/
