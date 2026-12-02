@@ -8,7 +8,11 @@
 # the codespace lacks (from the image's CRAN snapshot; packages already there
 # are not upgraded), so a package added to its Imports between weeks reaches
 # every codespace at its next start. Then it registers the R console
-# connector with both agents.
+# connector with both agents. It is also the R terminal vscode-R starts
+# (r.rterm.linux), which passes its r.rterm.option arguments (by default
+# --no-save --no-restore); they go on to R. A second console finds the
+# update done (/tmp/ppol6818-updated) and goes straight to R, where
+# ppol6818::console_attach() makes it the one console.
 ws="/workspaces/${RepositoryName:-$(basename "${GITHUB_REPOSITORY:-}")}"
 cd "$ws" 2>/dev/null || cd /workspaces || exit 1
 (
@@ -22,4 +26,4 @@ cd "$ws" 2>/dev/null || cd /workspaces || exit 1
     clear
   fi
 ) 9>/tmp/ppol6818-update.lock
-exec R -q --no-save
+exec R -q --no-save "$@"

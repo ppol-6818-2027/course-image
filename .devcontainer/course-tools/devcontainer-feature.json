@@ -1,6 +1,6 @@
 {
   "id": "course-tools",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "name": "PPOL 6818 course tools",
   "description": "The ppol6818 R package and its dependencies, Claude Code and Codex, and the PPOL 6818 codespace in VS Code: its settings and extensions, the R console, and the course extension.",
   "installsAfter": [
@@ -32,7 +32,7 @@
         "workbench.editor.enablePreview": false,
         "workbench.secondarySideBar.defaultVisibility": "visible",
         "terminal.integrated.defaultLocation": "view",
-        "r.rterm.linux": "/usr/local/bin/R",
+        "r.rterm.linux": "/usr/local/bin/ppol6818-console",
         "r.plot.useHttpgd": false,
         "editor.fontSize": 14,
         "editor.lineHeight": 22,

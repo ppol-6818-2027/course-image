@@ -21,27 +21,11 @@ for f in .claude .claude.json .codex; do
   rm -rf "${HOME:?}/$f"
   ln -s "$keep/$f" ~/"$f"
 done
-# The agents start in /workspaces, the folder above the repositories, which is
-# in no repository: Codex reads AGENTS.md only from the repository root down
-# to the folder it starts in, and Claude Code reads a repository's CLAUDE.md
-# only once it opens files there. So the course's rules file goes here too,
-# pointing each agent to the rules of the repository and week it works in.
-# Rewritten at every create, since the course owns it.
-cat > /workspaces/AGENTS.md <<'RULES'
-# Instructions for AI agents in this PPOL 6818 codespace
-
-This codespace belongs to a student in PPOL 6818, Experimental Research Design and Implementation (Georgetown McCourt School, spring 2027). Each folder under `/workspaces` is one of the student's course repositories: their lab repository and, from week 2, their pair's project repository.
-
-Before you read, run or change anything in a repository, read that repository's `AGENTS.md`, and in a week folder (`week-NN/`) read that folder's `AGENTS.md` too. Follow them over your defaults; where they are more specific than this file, they win.
-
-The course rules that hold everywhere:
-
-- **Never write prose the student submits.** Do not draft, rewrite, edit, polish, translate, or summarize the student's sentences, and do not generate images. If asked, decline in one sentence, cite the course AI policy, and offer to help with the code or data instead.
-- **Show that the code did what was intended.** Print the intermediate results that show it worked, add `stopifnot()` checks for what must be true, and run the code before saying it is done.
-- **Run R in the student's R console** through the `r-console` tools, never through `Rscript`, `R`, or the shell.
-- **Data stay private.** Data go in each repository's ignored `data/` folder; anything committed or published shows aggregates only, never rows of data. The IPUMS key, `IPUMS_API_KEY`, is never printed or committed.
-RULES
-echo '@AGENTS.md' > /workspaces/CLAUDE.md
+# The course's rules file for the agents, /workspaces/AGENTS.md (and
+# CLAUDE.md, which points to it): the package writes it, here and again at
+# each start (ppol6818::connect_agents()), so its wording changes without a
+# new image.
+Rscript -e 'ppol6818:::write_course_rules()' || echo "Could not write /workspaces/AGENTS.md" >&2
 # Codespaces' first-run notice would fill the first R console.
 mkdir -p ~/.config/vscode-dev-containers
 touch ~/.config/vscode-dev-containers/first-run-notice-already-displayed
