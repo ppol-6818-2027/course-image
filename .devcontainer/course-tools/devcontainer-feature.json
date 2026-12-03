@@ -125,7 +125,6 @@
           "*/_extensions": true,
           "*/_quarto.yml": true,
           "*/site": true,
-          "*/docs": true,
           "**/_freeze": true,
           "**/.Rhistory": true,
           "**/.cotype-trace": true,
