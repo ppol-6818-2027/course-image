@@ -11,7 +11,7 @@ Students work in desktop VS Code connected to their codespace (the browser is th
 
 R is held at 4.6 and every R package at one dated snapshot of CRAN (`CRAN_DATE` in `.devcontainer/course-tools/install.sh`), so every codespace has the same versions all term, whenever it was made; the weekly build changes only the `ppol6818` package and the agents. The snapshot is moved once, to a final date in mid-January before the first lab, and then left alone.
 
-RStudio Server and its start script (`ppol6818-rstudio`) stay in the image until the VS Code codespace passes its end-to-end test, then come out.
+RStudio Server and its start script came out of the image on 2026-12-07 (Ben, at the standup: "Take it out"); VS Code is the one editor.
 
 The image holds software only, never course data.
 

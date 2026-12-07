@@ -61,12 +61,3 @@ rm /tmp/vscode-pdf.vsix
 # and committed here, since that repository is private. It starts only where a
 # pair repository holds a .pad file with its key (cotype/INSTALL.md there).
 install -m 644 "$here"/ppol6818.cotype-*.vsix /usr/local/share/ppol6818/
-# RStudio, kept until the VS Code codespace has passed its end-to-end test:
-# the start script the RStudio templates' devcontainer.json runs.
-install -m 755 "$here/ppol6818-rstudio" /usr/local/bin/ppol6818-rstudio
-# RStudio suspends an R session left idle for 30 minutes (its default is two
-# hours), which ends the start script's keep-awake lines; see ppol6818-rstudio.
-conf=/etc/rstudio/rsession.conf
-grep -v '^session-timeout-minutes=' "$conf" 2>/dev/null > /tmp/rsession.conf || true
-echo "session-timeout-minutes=30" >> /tmp/rsession.conf
-install -m 644 /tmp/rsession.conf "$conf" && rm /tmp/rsession.conf
