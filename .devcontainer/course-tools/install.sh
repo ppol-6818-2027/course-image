@@ -16,8 +16,16 @@ site=/usr/local/lib/R/etc/Rprofile.site
 grep -v '^options(repos' "$site" 2>/dev/null > /tmp/Rprofile.site || true
 echo "options(repos = c(CRAN = '${repo}'), download.file.method = 'libcurl')" >> /tmp/Rprofile.site
 install -m 644 /tmp/Rprofile.site "$site" && rm /tmp/Rprofile.site
-Rscript -e 'install.packages(c("pak", "data.table", "fixest", "ggplot2", "modelsummary", "tinytable"))
-pak::pak("bbdaniels/ppol6818", ask = FALSE)'
+# The course package at the commit the build workflow recorded beside this
+# script (package-commit), so every build installs the package as it then
+# stands; a build by hand without that file installs the latest.
+here=$(cd "$(dirname "$0")" && pwd)
+pkg=bbdaniels/ppol6818
+if [ -s "$here/package-commit" ]; then pkg="$pkg@$(cat "$here/package-commit")"; fi
+Rscript -e 'install.packages(c("pak", "data.table", "fixest", "ggplot2", "modelsummary", "tinytable"))'
+Rscript -e "pak::pak('$pkg', ask = FALSE)"
+install -D -m 644 /dev/null /usr/local/share/ppol6818/package-commit
+[ -s "$here/package-commit" ] && cp "$here/package-commit" /usr/local/share/ppol6818/package-commit
 # The causal diagrams of the week 3 lab. Through pak, which also installs the
 # system library igraph needs (libglpk), as install.packages() does not.
 Rscript -e 'pak::pkg_install(c("ggdag", "dagitty"), ask = FALSE)'

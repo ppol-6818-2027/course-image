@@ -16,6 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The build reuses a layer whose inputs have not changed, and the layer
+      # that installs the ppol6818 package had none that change when the
+      # package does, so builds kept an old copy. The package's latest commit
+      # is written into the feature's folder: a new commit changes the folder,
+      # the layer is built again, and install.sh installs exactly that commit.
+      - name: Record the course package's latest commit
+        run: |
+          sha=$(git ls-remote https://github.com/bbdaniels/ppol6818 refs/heads/main | cut -f1)
+          test -n "$sha"
+          echo "$sha" > .devcontainer/course-tools/package-commit
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
